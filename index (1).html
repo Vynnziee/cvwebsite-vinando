@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vinando Syahputra | Anime Portfolio</title>
+
+    <meta name="description" content="Portfolio pribadi Vinando Syahputra, mahasiswa Ilmu Komputer Universitas Negeri Medan yang fokus di Front-End Development dan UI/UX Design.">
+    <meta name="theme-color" content="#050507">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Vinando Syahputra | Anime Portfolio">
+    <meta property="og:description" content="Portfolio pribadi Vinando Syahputra — Front-End Developer & UI/UX Enthusiast.">
+    <meta property="og:image" content="profile.jpeg">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23050507'/%3E%3Ctext x='50' y='68' font-size='55' font-family='sans-serif' font-weight='800' fill='%23ff8a3d' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ============ PRELOADER (BARU) ============ -->
+<!-- Layar loading singkat sebelum konten muncul. Progress bar    -->
+<!-- di-drive oleh JS (menunggu event window "load"), lalu fade   -->
+<!-- out dan elemen ini dihapus dari DOM.                          -->
+
+<div class="preloader" id="preloader">
+
+    <div class="preloader-inner">
+
+        <span class="preloader-logo">VS</span>
+
+        <div class="preloader-bar">
+            <div class="preloader-bar-fill" id="preloaderFill"></div>
+        </div>
+
+        <span class="preloader-percent" id="preloaderPercent">0%</span>
+
+    </div>
+
+</div>
+
+<!-- ============ CURSOR TRAIL + CUSTOM CURSOR (BARU) ============ -->
+<!-- Canvas fullscreen untuk partikel yang mengikuti kursor, plus  -->
+<!-- kursor kustom (titik + cincin) yang membesar di atas elemen   -->
+<!-- interaktif. Otomatis nonaktif di perangkat sentuh dan saat    -->
+<!-- reduced-motion diminta.                                        -->
+
+<canvas class="cursor-trail" id="cursorTrail" aria-hidden="true"></canvas>
+
+<div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <div class="custom-cursor-dot"></div>
+    <div class="custom-cursor-ring"></div>
+</div>
+
+<!-- ============ EXPLORE TRANSITION EFFECT ============ -->
+<!-- Rombongan kunang-kunang yang melayang santai dari kiri ke  -->
+<!-- kanan layar saat tombol Explore diklik, dengan kedipan     -->
+<!-- lembut dan jalur sedikit berkelok. Elemen kunang-kunangnya -->
+<!-- di-generate & dibersihkan oleh JS setiap kali diklik.      -->
+<!-- Full-screen, tidak menghalangi klik (pointer-events:none), -->
+<!-- dan otomatis dilewati kalau browser/user meminta reduced   -->
+<!-- motion.                                                     -->
+
+<div class="page-transition" id="pageTransition" aria-hidden="true"></div>
+
+<!-- BACKGROUND EFFECT -->
+<div class="particles"></div>
+
+<div class="container">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="profile-sidebar">
+
+            <h2 class="logo">
+                <span class="nama-atas">Vinando</span>
+                <span class="nama-bawah">Syahputra</span>
+            </h2>
+
+            <div class="sidebar-photo-wrap">
+
+                <img src="vin.jpeg"
+                     class="sidebar-profile"
+                     alt="Foto Vinando">
+
+            </div>
+
+        </div>
+
+        <nav>
+
+            <a href="#home" class="active">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="#about">
+                <i class="fa-solid fa-user"></i>
+                <span>About</span>
+            </a>
+
+            <a href="#education">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Pendidikan</span>
+            </a>
+
+            <a href="#hobby">
+                <i class="fa-solid fa-heart"></i>
+                <span>Hobi</span>
+            </a>
+
+            <a href="#dream">
+                <i class="fa-solid fa-star"></i>
+                <span>Cita-Cita</span>
+            </a>
+
+            <a href="#contact-info">
+                <i class="fa-solid fa-address-book"></i>
+                <span>Contact</span>
+            </a>
+
+        </nav>
+
+        <div class="social">
+
+            <a href="https://github.com/Vynnziee"
+               target="_blank" rel="noopener" aria-label="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+
+            <a href="https://www.tiktok.com/@v_capuccino?is_from_webapp=1&sender_device=pc"
+               target="_blank" rel="noopener" aria-label="TikTok">
+                <i class="fab fa-tiktok"></i>
+            </a>
+
+            <a href="https://www.instagram.com/_masukkanteks?igsi=amJhNWNqbXBmeGQ2"
+               target="_blank" rel="noopener" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= CONTENT ================= -->
+
+    <main class="content">
+
+
+        <!-- ================= HOME ================= -->
+
+        <section id="home" class="hero">
+
+            <img src="profile1.png"
+                 class="hero-img"
+                 alt="Profile">
+
+            <div class="overlay"></div>
+
+            <div class="hero-lines"></div>
+
+            <div class="hero-text">
+
+                <p class="hero-small">
+                    HELLO, I'M
+                </p>
+
+                <h1>
+                    Vinando Syahputra
+                </h1>
+
+                <div class="anime-line"></div>
+
+                <h3>
+                    <span id="typing"></span>
+                </h3>
+
+                <p class="hero-description">
+                    Computer Science Student
+                    <br>
+                    Frontend Developer • UI/UX Enthusiast
+                </p>
+
+                <a href="#about"
+                   class="btn"
+                   id="exploreBtn">
+
+                    <span>Explore</span>
+                    <i class="fa-solid fa-arrow-down"></i>
+
+                </a>
+
+            </div>
+
+            <div class="scroll-indicator">
+
+                <span>SCROLL</span>
+
+                <i class="fa-solid fa-chevron-down"></i>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ABOUT ================= -->
+
+        <section id="about">
+
+            <div class="section-tag">
+                <span>01</span>
+                ABOUT ME
+            </div>
+
+            <h2 class="title">
+                Tentang Saya
+            </h2>
+
+            <div class="about-box">
+
+                <div class="about-image">
+
+                    <div class="image-frame tilt-el" data-tilt-max="8">
+
+                        <img src="profile.jpeg"
+                             alt="Foto Vinando">
+
+                    </div>
+
+                    <div class="image-label">
+                        <span>PROFILE</span>
+                        <strong>VINANDO</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="about-text">
+
+                    <h3>
+                        Vinando Syahputra
+                    </h3>
+
+                    <span class="about-role">
+                        Computer Science Student • Universitas Negeri Medan
+                    </span>
+
+                    <p>
+                        Halo! Saya Vinando Syahputra, mahasiswa Program Studi
+                        Ilmu Komputer Universitas Negeri Medan yang memiliki
+                        ketertarikan pada Front-End Development, UI/UX Design,
+                        dan pengembangan website modern.
+                    </p>
+
+                    <p>
+                        Saya merupakan
+                        <b>anak kedua dari 2 bersaudara</b>.
+                        Saya senang mempelajari teknologi baru dan terus
+                        mengembangkan kemampuan melalui berbagai proyek,
+                        baik untuk tugas kuliah maupun proyek pribadi.
+                    </p>
+
+                    <p>
+                        Bagi saya, sebuah website bukan hanya harus terlihat
+                        menarik, tetapi juga mudah digunakan dan memberikan
+                        pengalaman yang nyaman bagi penggunanya.
+                    </p>
+
+
+                    <div class="info-grid">
+
+                        <div class="info-card tilt-el" data-tilt-max="10">
+
+                            <i class="fa-solid fa-user"></i>
+
+                            <h4>Status</h4>
+
+                            <p>
+                                Anak ke-2 dari 2 Bersaudara
+                            </p>
+
+                        </div>
+
+
+                        <div class="info-card tilt-el" data-tilt-max="10">
+
+                            <i class="fa-solid fa-graduation-cap"></i>
+
+                            <h4>Kampus</h4>
+
+                            <p>
+                                Universitas Negeri Medan
+                            </p>
+
+                        </div>
+
+
+                        <div class="info-card tilt-el" data-tilt-max="10">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            <h4>Domisili</h4>
+
+                            <p>
+                                Serdang Bedagai, Sumatera Utara
+                            </p>
+
+                        </div>
+
+
+                        <div class="info-card tilt-el" data-tilt-max="10">
+
+                            <i class="fa-solid fa-code"></i>
+
+                            <h4>Bidang</h4>
+
+                            <p>
+                                Front-End Developer
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= EDUCATION ================= -->
+
+        <section id="education">
+
+            <div class="section-tag">
+                <span>02</span>
+                EDUCATION
+            </div>
+
+            <h2 class="title">
+                Riwayat Pendidikan
+            </h2>
+
+            <div class="education-line">
+
+                <div class="education-card tilt-el" data-tilt-max="8">
+
+                    <div class="education-icon">
+                        <i class="fa-solid fa-school"></i>
+                    </div>
+
+                    <div>
+                        <span class="education-number">
+                            01
+                        </span>
+
+                        <h3>SD</h3>
+
+                        <p>
+                            SD Negeri 102071 Dolok Masihul
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="education-card tilt-el" data-tilt-max="8">
+
+                    <div class="education-icon">
+                        <i class="fa-solid fa-school"></i>
+                    </div>
+
+                    <div>
+                        <span class="education-number">
+                            02
+                        </span>
+
+                        <h3>SMP</h3>
+
+                        <p>
+                            MTsN Serdang Bedagai
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="education-card tilt-el" data-tilt-max="8">
+
+                    <div class="education-icon">
+                        <i class="fa-solid fa-school"></i>
+                    </div>
+
+                    <div>
+                        <span class="education-number">
+                            03
+                        </span>
+
+                        <h3>SMA</h3>
+
+                        <p>
+                            MAN Serdang Bedagai
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="education-card tilt-el" data-tilt-max="8">
+
+                    <div class="education-icon">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+
+                    <div>
+                        <span class="education-number">
+                            04
+                        </span>
+
+                        <h3>Kuliah</h3>
+
+                        <p>
+                            Universitas Negeri Medan
+                        </p>
+
+                        <span class="major">
+                            S1 Ilmu Komputer
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= HOBBY ================= -->
+
+        <section id="hobby" class="hobby-section">
+
+            <div class="section-tag">
+                <span>03</span>
+                MY HOBBIES
+            </div>
+
+            <h2 class="title">
+                Hobi & Minat
+            </h2>
+
+            <p class="section-description">
+                Beberapa hal yang saya sukai di luar aktivitas perkuliahan.
+                Arahkan pointer ke kartu untuk membuatnya bergoyang.
+            </p>
+
+
+            <div class="hobby-stage">
+
+
+                <!-- CARD 1 -->
+
+                <div class="hanging-card"
+                     data-card="1">
+
+                    <div class="rope"></div>
+
+                    <div class="card-hook"></div>
+
+                    <div class="hobby-card">
+
+                        <div class="hobby-number">
+                            01
+                        </div>
+
+                        <div class="hobby-icon">
+                            <i class="fa-solid fa-table-tennis-paddle-ball"></i>
+                        </div>
+
+                        <h3>
+                            Bulu Tangkis
+                        </h3>
+
+                        <p>
+                            Bulu tangkis menjadi salah satu olahraga yang
+                            saya sukai karena membuat tubuh tetap aktif
+                            dan melatih konsentrasi.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CARD 2 -->
+
+                <div class="hanging-card"
+                     data-card="2">
+
+                    <div class="rope"></div>
+
+                    <div class="card-hook"></div>
+
+                    <div class="hobby-card">
+
+                        <div class="hobby-number">
+                            02
+                        </div>
+
+                        <div class="hobby-icon">
+                            <i class="fa-solid fa-futbol"></i>
+                        </div>
+
+                        <h3>
+                            Sepak Bola
+                        </h3>
+
+                        <p>
+                            Saya juga menyukai sepak bola karena seru
+                            dimainkan bersama teman dan membuat suasana
+                            menjadi lebih menyenangkan.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CARD 3 -->
+
+                <div class="hanging-card"
+                     data-card="3">
+
+                    <div class="rope"></div>
+
+                    <div class="card-hook"></div>
+
+                    <div class="hobby-card">
+
+                        <div class="hobby-number">
+                            03
+                        </div>
+
+                        <div class="hobby-icon">
+                            <i class="fa-solid fa-person-swimming"></i>
+                        </div>
+
+                        <h3>
+                            Berenang
+                        </h3>
+
+                        <p>
+                            Berenang menjadi aktivitas yang menyenangkan
+                            untuk refreshing sekaligus menjaga kebugaran.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CARD 4 -->
+
+                <div class="hanging-card"
+                     data-card="4">
+
+                    <div class="rope"></div>
+
+                    <div class="card-hook"></div>
+
+                    <div class="hobby-card">
+
+                        <div class="hobby-number">
+                            04
+                        </div>
+
+                        <div class="hobby-icon">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+
+                        <h3>
+                            Game Online
+                        </h3>
+
+                        <p>
+                            Bermain game online menjadi salah satu cara
+                            saya bersantai setelah menyelesaikan aktivitas
+                            kuliah.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CARD 5 -->
+
+                <div class="hanging-card"
+                     data-card="5">
+
+                    <div class="rope"></div>
+
+                    <div class="card-hook"></div>
+
+                    <div class="hobby-card">
+
+                        <div class="hobby-number">
+                            05
+                        </div>
+
+                        <div class="hobby-icon">
+                            <i class="fa-solid fa-tv"></i>
+                        </div>
+
+                        <h3>
+                            Menonton Anime
+                        </h3>
+
+                        <p>
+                            Saya suka menonton anime untuk menikmati cerita,
+                            karakter, dan visual yang menarik. Anime juga
+                            menjadi hiburan ketika sedang santai.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ============ LAGU FAVORIT ============ -->
+            <!-- Playlist mini, diletakkan di bawah section Hobi.      -->
+            <!-- Tiap kartu lagu punya tombol play/pause sendiri, dan  -->
+            <!-- hanya 1 lagu yang boleh main dalam satu waktu.        -->
+            <!-- Ganti judul, artis, dan file mp3 (lagu1/2/3.mp3)      -->
+            <!-- sesuai lagu favoritmu.                                -->
+
+            <div class="playlist-panel" id="playlistPanel">
+
+                <div class="playlist-header">
+
+                    <i class="fa-solid fa-music"></i>
+
+                    <div>
+                        <span class="playlist-eyebrow">PUTAR SAMBIL SCROLL</span>
+                        <h3 class="playlist-title">Lagu Favorit</h3>
+                    </div>
+
+                </div>
+
+                <div class="song-grid">
+
+                    <!-- LAGU 1 -->
+                    <article class="song-card" data-song="1">
+
+                        <audio class="song-audio" preload="none">
+                            <source src="aan (3).mp3" type="audio/mpeg">
+                        </audio>
+
+                        <button class="song-play"
+                                type="button"
+                                aria-pressed="false"
+                                aria-label="Putar Judul Lagu 1">
+
+                            <i class="fa-solid fa-play"></i>
+
+                        </button>
+
+                        <div class="song-info">
+                            <strong class="song-title">You Da One</strong>
+                            <span class="song-artist">Rihanna</span>
+                        </div>
+
+                        <div class="song-bars" aria-hidden="true">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                    </article>
+
+
+                    <!-- LAGU 2 -->
+                    <article class="song-card" data-song="2">
+
+                        <audio class="song-audio" preload="none">
+                            <source src="aan (2).mp3" type="audio/mpeg">
+                        </audio>
+
+                        <button class="song-play"
+                                type="button"
+                                aria-pressed="false"
+                                aria-label="Putar Judul Lagu 2">
+
+                            <i class="fa-solid fa-play"></i>
+
+                        </button>
+
+                        <div class="song-info">
+                            <strong class="song-title">Past Life</strong>
+                            <span class="song-artist">Ariana Grande</span>
+                        </div>
+
+                        <div class="song-bars" aria-hidden="true">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                    </article>
+
+
+                    <!-- LAGU 3 -->
+                    <article class="song-card" data-song="3">
+
+                        <audio class="song-audio" preload="none">
+                            <source src="aan (1).mp3" type="audio/mpeg">
+                        </audio>
+
+                        <button class="song-play"
+                                type="button"
+                                aria-pressed="false"
+                                aria-label="Putar Judul Lagu 3">
+
+                            <i class="fa-solid fa-play"></i>
+
+                        </button>
+
+                        <div class="song-info">
+                            <strong class="song-title">Love</strong>
+                            <span class="song-artist">Wave To Earth</span>
+                        </div>
+
+                        <div class="song-bars" aria-hidden="true">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <p class="playlist-note">
+                    * Ganti judul, artis, dan file audio
+                    (aan.mp3, lagu2.mp3, lagu3.mp3) sesuai
+                    3 lagu favoritmu.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= DREAM ================= -->
+
+        <section id="dream" class="dream-section">
+
+            <div class="section-tag">
+                <span>04</span>
+                MY DREAM
+            </div>
+
+            <h2 class="title">
+                Cita-Cita
+            </h2>
+
+            <div class="dream-box">
+
+                <div class="dream-glow"></div>
+
+                <div class="dream-icon">
+
+                    <i class="fa-solid fa-rocket"></i>
+
+                </div>
+
+                <div class="dream-content">
+
+                    <span>
+                        MY FUTURE GOAL
+                    </span>
+
+                    <h3>
+                        Menjadi Web Developer
+                        yang Profesional
+                    </h3>
+
+                    <p>
+                        Saya ingin menjadi seorang Web Developer yang
+                        profesional dan mampu menciptakan website yang
+                        modern, interaktif, responsif, serta bermanfaat
+                        bagi banyak orang.
+                    </p>
+
+                    <p>
+                        Saya ingin terus belajar teknologi baru,
+                        meningkatkan kemampuan dalam bidang Front-End,
+                        serta mengembangkan kreativitas dalam membuat
+                        desain dan pengalaman pengguna.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CONTACT ================= -->
+
+        <section id="contact-info">
+
+            <div class="section-tag">
+                <span>05</span>
+                CONTACT
+            </div>
+
+            <h2 class="title">
+                Contact Person
+            </h2>
+
+            <div class="cards contact-cards">
+
+
+                <div class="card contact-card tilt-el" data-tilt-max="10">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <h3>
+                        Email
+                    </h3>
+
+                    <p>
+                        vinandosyahputra@gmail.com
+                    </p>
+
+                </div>
+
+
+                <div class="card contact-card tilt-el" data-tilt-max="10">
+
+                    <i class="fa-brands fa-whatsapp"></i>
+
+                    <h3>
+                        WhatsApp
+                    </h3>
+
+                    <p>
+                        +62 838-7774-3614
+                    </p>
+
+                </div>
+
+
+                <div class="card contact-card tilt-el" data-tilt-max="10">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <h3>
+                        Alamat
+                    </h3>
+
+                    <p>
+                        Dolok Masihul, Serdang Bedagai,
+                        Sumatera Utara
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <p>
+                © 2026 Vinando Syahputra
+            </p>
+
+            <span>
+                Made with
+                <i class="fa-solid fa-heart"></i>
+                & code
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
